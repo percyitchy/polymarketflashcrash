@@ -1,0 +1,30 @@
+[Unit]
+Description=Polymarket Flash Crash Alert Bot
+After=network.target
+
+[Service]
+Type=simple
+User=polymarket
+Group=polymarket
+WorkingDirectory=/opt/polymarket-alert
+Environment="PATH=/opt/polymarket-alert/venv/bin"
+EnvironmentFile=/opt/polymarket-alert/.env
+ExecStart=/opt/polymarket-alert/venv/bin/python -m app.main
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=polymarket-alert
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/polymarket-alert
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+

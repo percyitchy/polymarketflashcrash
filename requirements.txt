@@ -1,0 +1,23 @@
+# Polymarket Alert Bot Dependencies
+# Python 3.11+ required
+
+# Telegram Bot
+python-telegram-bot[all]>=20.7,<21.0
+
+# HTTP Client (async)
+httpx>=0.25.0,<1.0
+
+# Environment Variables
+python-dotenv>=1.0.0,<2.0
+
+# Type hints (built-in for Python 3.11+, but good for older versions)
+typing-extensions>=4.8.0,<5.0
+
+# Development & Testing
+pytest>=7.4.0,<8.0
+pytest-asyncio>=0.21.0,<1.0
+pytest-cov>=4.1.0,<5.0
+
+# Optional: Enhanced JSON handling
+orjson>=3.9.0,<4.0
+
